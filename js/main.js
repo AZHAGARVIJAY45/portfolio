@@ -105,10 +105,5 @@
         portfolioIsotope.isotope({filter: $(this).data('filter')});
     });
 
-
-     emailjs.sendForm("service_z9owzzs", "template_o8wjv79", this)
-     emailjs.init("jePQEFpmNtX4XyZyt")
-
-    
 })(jQuery);
 
