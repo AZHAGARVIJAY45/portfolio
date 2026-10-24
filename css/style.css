@@ -487,7 +487,8 @@ a:focus {
 
 .about .about-img {
     position: relative;
-    height: 100%;
+    display: block;
+    height: 440px;
 }
 
 .about .about-img img {
@@ -495,6 +496,7 @@ a:focus {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 .about .about-content {
@@ -542,6 +544,10 @@ a:focus {
 }
 
 @media (max-width: 991.98px) {
+    .about .about-img {
+        height: 300px;
+    }
+
     .about .about-content {
         padding: 45px 15px 0 15px;
     }

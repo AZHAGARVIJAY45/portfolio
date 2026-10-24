@@ -114,8 +114,8 @@
                 <div class="col-lg-5">
 
                     <div class="about-img">
-                        <img src="img/vijay1.jpg"
-                            alt="Azhagar Vijay">
+                        <img src="img/network-infrastructure-pink.svg"
+                            alt="Pink and magenta network infrastructure illustration with cloud connectivity, core routing, BGP peering, and data-center servers">
                     </div>
 
                 </div>
@@ -512,12 +512,19 @@
                                 <div>
 
                                     <button
+                                        id="sendMessageButton"
                                         class="btn btn-primary"
                                         type="submit">
 
                                         Send Message
 
                                     </button>
+
+                                    <div id="contactStatus"
+                                        class="mt-3"
+                                        role="status"
+                                        aria-live="polite">
+                                    </div>
 
                                 </div>
 
@@ -643,26 +650,31 @@
         })();
 
 
-        document
-            .getElementById("contactForm")
-            .addEventListener("submit", function (event) {
+            var contactForm = document.getElementById("contactForm");
+            var sendMessageButton = document.getElementById("sendMessageButton");
+            var contactStatus = document.getElementById("contactStatus");
+
+            contactForm.addEventListener("submit", function (event) {
 
                 event.preventDefault();
 
-                this.reply_to.value = this.from_email.value;
+                var form = this;
+                sendMessageButton.disabled = true;
+                contactStatus.textContent = "Sending your message...";
+                contactStatus.className = "mt-3 text-muted";
+                form.reply_to.value = form.from_email.value;
 
                 emailjs.sendForm(
                     "service_z9owzzs",
                     "template_o8wjv79",
-                    this
+                    form
                 )
                 .then(function () {
 
-                    alert("Message sent successfully!");
+                    contactStatus.textContent = "Message sent successfully. I will get back to you soon.";
+                    contactStatus.className = "mt-3 text-success";
 
-                    document
-                        .getElementById("contactForm")
-                        .reset();
+                    form.reset();
 
                 })
                 .catch(function (error) {
@@ -672,9 +684,13 @@
                         error
                     );
 
-                    alert(
-                        "Failed to send message. Please try again."
-                    );
+                    contactStatus.textContent = "Message could not be sent. Please try again or email me directly.";
+                    contactStatus.className = "mt-3 text-danger";
+
+                })
+                .finally(function () {
+
+                    sendMessageButton.disabled = false;
 
                 });
 
