@@ -1,11 +1,6 @@
+
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "vijay portfolio",
-  "compatibility_date": "2026-10-19",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "."
-  }
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "pages_build_output_dir": "./dist"
 }
